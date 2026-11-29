@@ -1,16 +1,17 @@
 /* ============================================
-   Font self-hosted via Fontsource: i file
-   vengono serviti dal sito, nessuna richiesta
-   a Google Fonts.
+   Font self-hosted via Fontsource, con gli stessi
+   nomi di famiglia dei token (design-system/tokens.json):
+   nessuna richiesta a Google Fonts.
 
-   - Bricolage Grotesque → display (titoli grandi)
-   - Geist               → testo e interfaccia
-   - Geist Mono          → etichette, quote, numeri
-   - Newsreader corsivo  → la "mano": parole chiave
-                           e annotazioni a matita
+   - Inter Tight     → tutto il testo e i titoli display
+   - JetBrains Mono  → etichette, metadati, nomi AI, ASCII
    ============================================ */
 
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource/newsreader/latin-400-italic.css";
+@import "@fontsource/inter-tight/400.css";
+@import "@fontsource/inter-tight/500.css";
+@import "@fontsource/inter-tight/600.css";
+@import "@fontsource/inter-tight/700.css";
+@import "@fontsource/inter-tight/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";

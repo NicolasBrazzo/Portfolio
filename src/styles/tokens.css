@@ -1,49 +1,30 @@
 /* ============================================
-   Token grezzi — identità "foglio tecnico al buio"
+   LEGACY — variabili del design precedente
+   ("carta e grafite"), ancora lette dai componenti
+   non migrati. Non usarle nel codice nuovo: i token
+   veri sono in theme.css, generato da
+   design-system/tokens.json.
 
-   Tema unico scuro: niente data-theme, niente
-   auto-detect. L'accento vive in un solo token
-   (--accent) con la sua versione RGB per le
-   trasparenze, così cambiarlo costa una riga.
-
-   Nota: --text-*, --spacing-*, --font-* NON vanno
-   definiti qui, collidono con i namespace di
-   Tailwind: vivono nei blocchi @theme di index.css.
+   Il file si elimina quando tutte le sezioni sono
+   passate al nuovo design (vedi CLAUDE.md).
+   --accent non c'è più: ora è la variabile di shadcn.
    ============================================ */
 
 :root {
-  color-scheme: dark;
-
-  /* --- Superfici --- */
   --void: #07080B;
   --surface: #0D0F14;
-
-  /* --- Linee: quote tecniche, mai bordi pieni --- */
   --line: rgb(237 235 230 / 0.08);
   --line-strong: rgb(237 235 230 / 0.16);
-
-  /* --- Testo ---
-     fg-3 resta sopra 4.5:1 sul fondo: è usato
-     anche per le etichette mono piccole. */
   --fg: #EDEBE6;
   --fg-2: #9C9A94;
   --fg-3: #7D7B75;
-
-  /* --- Accento --- */
-  --accent: #FFD23F;
-  --accent-rgb: 255 210 63;
-  --accent-ink: #0B0A06;
-
-  /* --- Stato "disponibile" --- */
   --live: #B6FF3B;
 
-  /* --- Layout --- */
   --container-max: 1320px;
   --gutter: clamp(21px, 5vw, 89px);
   --section-y: clamp(120px, 14vw, 216px);
   --nav-h: 72px;
 
-  /* --- Movimento --- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-micro: 400ms;
   --duration-enter: 900ms;

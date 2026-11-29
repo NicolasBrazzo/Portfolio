@@ -1,130 +1,56 @@
 @import "tailwindcss";
 @import "./styles/fonts.css";
+@import "./styles/theme.css";
 @import "./styles/tokens.css";
 
 /* ============================================
-   Tema – colori, raggi, famiglie
-
-   "inline": le utility puntano alla variabile
-   CSS, non al valore, così i token restano
-   l'unica fonte di verità.
+   Variabili di shadcn/ui, rimappate sui token del
+   design system. Il sito ha un solo tema, scuro:
+   non c'è una classe .dark, i valori stanno su :root.
    ============================================ */
 
-@theme inline {
-  --color-void: var(--void);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-fg: var(--fg);
-  --color-fg-2: var(--fg-2);
-  --color-fg-3: var(--fg-3);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-live: var(--live);
+:root {
+  --background: var(--color-ground);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-button-top);
+  --primary-foreground: var(--color-on-button);
+  --secondary: var(--color-lift);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-ink-muted);
+  /* In shadcn --accent è il fondo di hover, non l'accento di marca. */
+  --accent: var(--color-lavender-tint);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-edge);
+  --input: var(--color-field-line);
+  --ring: var(--color-lavender-text);
+  --radius: var(--radius-md);
 }
 
-/* ============================================
-   Scala – Fibonacci per le spaziature, tipografia
-   fissa per il testo e fluida per i titoli display
-
-   Le righe "initial" azzerano le scale di default:
-   p-4, text-sm, mt-12 non esistono. Fuori scala
-   dev'essere impossibile, non sconsigliato.
-   ============================================ */
-
-@theme {
-  --spacing: initial;
-  --spacing-*: initial;
-  --text-*: initial;
-  --font-*: initial;
-  --radius-*: initial;
-
-  /* Spaziatura — il nome È il valore in px. Lo zero serve a
-     inset-0, top-0, left-0 e simili. */
-  --spacing-0: 0px;
-  --spacing-1: 1px;
-  --spacing-2: 2px;
-  --spacing-3: 3px;
-  --spacing-5: 5px;
-  --spacing-8: 8px;
-  --spacing-13: 13px;
-  --spacing-21: 21px;
-  --spacing-34: 34px;
-  --spacing-55: 55px;
-  --spacing-89: 89px;
-  --spacing-144: 144px;
-  --spacing-233: 233px;
-
-  /* Famiglie */
-  --font-display: "Bricolage Grotesque Variable", "Geist Variable", system-ui, sans-serif;
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-hand: "Newsreader", Georgia, serif;
-
-  /* Raggi — pochi e piccoli: la geometria resta tecnica */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-
-  /* Testo — corpi fissi */
-  --text-micro: 11px;
-  --text-micro--line-height: 1.4;
-  --text-micro--letter-spacing: 0.08em;
-
-  --text-sm: 14px;
-  --text-sm--line-height: 1.6;
-
-  --text-base: 16px;
-  --text-base--line-height: 1.7;
-
-  --text-lg: 21px;
-  --text-lg--line-height: 1.2;
-  --text-lg--letter-spacing: -0.03em;
-
-  --text-xl: 26px;
-  --text-xl--line-height: 1.2;
-  --text-xl--letter-spacing: -0.03em;
-
-  /* Testo — display fluidi. La crenatura si serra
-     al crescere del corpo. */
-  --text-stat: 56px;
-  --text-stat--line-height: 1;
-  --text-stat--letter-spacing: -0.05em;
-
-  --text-quote: clamp(30px, 4.4vw, 64px);
-  --text-quote--line-height: 1.04;
-  --text-quote--letter-spacing: -0.04em;
-
-  --text-marquee: clamp(26px, 3.4vw, 44px);
-  --text-marquee--line-height: 1;
-  --text-marquee--letter-spacing: -0.04em;
-
-  --text-project: clamp(44px, 6vw, 88px);
-  --text-project--line-height: 0.9;
-  --text-project--letter-spacing: -0.05em;
-
-  --text-title: clamp(44px, 7vw, 104px);
-  --text-title--line-height: 0.88;
-  --text-title--letter-spacing: -0.05em;
-
-  --text-hero: clamp(52px, 11.5vw, 178px);
-  --text-hero--line-height: 0.84;
-  --text-hero--letter-spacing: -0.055em;
-
-  --text-contact: clamp(60px, 13vw, 210px);
-  --text-contact--line-height: 0.84;
-  --text-contact--letter-spacing: -0.06em;
-
-  /* Animazioni riusabili via utility (animate-*) */
-  --animate-blink: blink 2.4s ease-in-out infinite;
-  --animate-marquee: marquee 46s linear infinite;
-
-  @keyframes blink {
-    50% { opacity: 0.35; }
-  }
-
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
 /* ============================================
@@ -133,6 +59,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -144,20 +71,21 @@
     min-width: 320px;
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: var(--void);
-    color: var(--fg);
+    background-color: var(--color-ground);
+    color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.7;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--color-lavender);
+    color: var(--color-on-lavender);
   }
 
+  /* Focus da tastiera: il token focus-ring, scritto come outline. */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-lavender-text);
     outline-offset: 3px;
   }
 
@@ -165,8 +93,11 @@
     text-wrap: balance;
   }
 
-  /* Lenis gestisce lo scroll fluido: lo smooth
-     nativo andrebbe in conflitto */
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Lenis gestisce lo scroll fluido: lo smooth nativo andrebbe in conflitto */
   html.lenis,
   html.lenis body {
     height: auto;
@@ -192,40 +123,91 @@
 }
 
 /* ============================================
-   Utilities
+   Utility del design system
+   (design-system/components/components.css è il riferimento)
    ============================================ */
 
-@layer utilities {
-  /* Etichetta tecnica — occhielli, quote, metadati */
-  .u-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+/* Etichetta: mono, maiuscolo, tracking largo. I token testo non portano text-transform. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
+  text-transform: uppercase;
+}
 
-  /* La "mano": corsivo editoriale per le parole chiave */
-  .u-hand {
-    font-family: var(--font-hand);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
+/* Margine laterale del contenuto, rispetta i notch */
+@utility gutter {
+  padding-left: max(var(--spacing-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--spacing-gutter), env(safe-area-inset-right, 0px));
+}
 
-  /* Testo a contorno, vuoto dentro */
-  .u-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.2px var(--fg-2);
-  }
+/* Gradienti dei titoli: i display non hanno mai un colore pieno */
+@utility text-grad-front {
+  background-image: linear-gradient(180deg, var(--color-ink-hi) 30%, var(--color-ink-fade) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-  /* Gutter laterale del sito, rispetta i notch */
-  .u-gutter {
-    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
-  }
+@utility text-grad-backdrop {
+  background-image:
+    radial-gradient(50% 140% at 50% 0%, var(--color-sheen), transparent 70%),
+    linear-gradient(180deg, var(--color-title-back-1) 0%, var(--color-title-back-2) 45%, var(--color-title-back-3) 80%, var(--color-title-back-4) 100%);
+  background-size: 46% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-  .ease-out-expo {
-    transition-timing-function: var(--ease-out);
+@utility text-grad-accent {
+  background-image: linear-gradient(100deg, var(--color-lavender-mist) 0%, var(--color-lavender) 55%, var(--color-lavender-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-grad-ai {
+  background-image: linear-gradient(180deg, var(--color-lavender-mist) 0%, var(--color-lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-grad-numeral {
+  background-image: linear-gradient(180deg, var(--color-ink-hi) 25%, var(--color-lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Il filo di luce da 1px sul bordo alto di cornici e pannelli */
+@utility edge-light {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--color-edge-light), transparent);
   }
+}
+
+/* Il pannello di vetro: uno dei due soli usi del blur, con la navbar */
+@utility glass {
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--color-glass-glow), transparent 60%),
+    var(--color-glass);
+  border: 1px solid var(--color-edge);
+  box-shadow: var(--shadow-frame);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
