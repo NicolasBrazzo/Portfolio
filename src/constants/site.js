@@ -29,3 +29,7 @@ export const NAV_COPY = {
   openMenu: 'Apri il menu',
   closeMenu: 'Chiudi il menu',
 }
+
+export const FOOTER_COPY = {
+  top: 'Torna su',
+}

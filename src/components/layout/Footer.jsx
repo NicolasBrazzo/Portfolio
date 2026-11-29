@@ -1,38 +1,31 @@
-import { ArrowUpRight } from 'lucide-react'
-import { Container } from '../ui/Container'
-import { Label } from '../ui/Label'
-import { OWNER, SOCIAL_LINKS } from '../../constants/site'
+import { scrollToTarget } from '@/lib/scroll'
+import { ArrowLink } from '@/components/ui/ArrowLink'
+import { FOOTER_COPY, OWNER } from '@/constants/site'
 
+/* Si scorre all'inizio del documento e non a #top, che sta sotto la navbar
+   e il suo bordo: la pagina si fermerebbe 1px prima. Il focus passa al nome
+   nella navbar, il primo link: resterebbe in fondo alla pagina e Tab non
+   ripartirebbe dall'inizio. */
+const backToTop = (event) => {
+  event.preventDefault()
+  scrollToTarget(document.documentElement)
+  document.querySelector('header a')?.focus({ preventScroll: true })
+}
+
+/**
+ * La riga che chiude ogni pagina: copyright e "Torna su". Niente social:
+ * stanno nei contatti, una volta sola.
+ */
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
-    <footer className="border-t border-line">
-      <Container className="flex flex-wrap items-center justify-between gap-21 py-34">
-        <Label>
-          © {year} {OWNER}
-        </Label>
-
-        <nav aria-label="Social" className="flex items-center gap-21">
-          {SOCIAL_LINKS.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="u-label group inline-flex items-center gap-5 text-fg-2 no-underline transition-colors duration-(--duration-micro) hover:text-accent"
-            >
-              {label}
-              <ArrowUpRight
-                aria-hidden
-                size={13}
-                strokeWidth={1.75}
-                className="transition-transform duration-(--duration-micro) ease-out-expo group-hover:-translate-y-2 group-hover:translate-x-2"
-              />
-            </a>
-          ))}
-        </nav>
-      </Container>
+    // gap-2: a 320px, con uno spazio più largo, la riga andrebbe a capo
+    <footer className="gutter mx-auto flex max-w-content items-center justify-between gap-2 border-t border-line pt-6 pb-8 whitespace-nowrap">
+      <p className="label m-0 text-ink-faint">
+        © {new Date().getFullYear()} {OWNER}
+      </p>
+      <ArrowLink variant="up" href="#top" onClick={backToTop}>
+        {FOOTER_COPY.top}
+      </ArrowLink>
     </footer>
   )
 }

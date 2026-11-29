@@ -1,3 +1,5 @@
+import { LEVELS } from './ramps'
+
 /**
  * Come la sorgente si dispone nel canvas. Ogni layout dà:
  *
@@ -60,6 +62,19 @@ export const LAYOUTS = {
     place({ width, height }, W, H, { fitH = 1, cx = 0.5, keep = 1 }) {
       const { w, h } = contain(width / (height * keep), W * 0.96, H * fitH)
       return { x: W * cx - w / 2, y: H - h, w, h }
+    },
+  },
+
+  /* Riempie tutto il riquadro, centrata: i campi di sfondo */
+  field: {
+    threshold: 1 / LEVELS,
+    contrast: 1,
+    cloud: 0.3,
+    place({ width, height }, W, H) {
+      const scale = Math.max(W / width, H / height)
+      const w = width * scale
+      const h = height * scale
+      return { x: (W - w) / 2, y: (H - h) / 2, w, h }
     },
   },
 }

@@ -55,23 +55,40 @@ export const JOURNEY_SECTION = {
 }
 
 export const CONTACT_SECTION = {
-  index: '04 / Contatti',
-  headline: ['Cerchi uno', 'sviluppatore?'],
-  hand: 'Parliamone.',
-  intro:
-    'Aperto a ruoli da developer in sede, ibridi o da remoto. Posso iniziare 30 giorni dopo il colloquio.',
-  copy: 'Copia',
-  copied: 'Copiata',
+  title: ['Cerchi uno sviluppatore?', 'Parliamone'],
+  status: 'Aperto a ruoli da developer in sede, ibridi o da remoto. Posso iniziare 30 giorni dopo il colloquio.',
+  emailLabel: 'Email',
+  copyLabels: { copy: 'Copia', copied: 'Copiata', what: "l'email", done: 'Email copiata' },
   socialsLabel: 'Trovami su',
   form: {
-    name: { label: 'Nome', placeholder: 'Il tuo nome' },
-    email: { label: 'Email', placeholder: 'La tua email' },
-    message: { label: 'Messaggio', placeholder: 'Di cosa vuoi parlare?' },
+    label: 'Modulo di contatto',
+    fields: {
+      name: { label: 'Nome', placeholder: 'Il tuo nome' },
+      email: { label: 'Email', placeholder: 'La tua email' },
+      message: { label: 'Messaggio', placeholder: 'Di cosa vuoi parlare?' },
+    },
     submit: 'Invia messaggio',
     sending: 'Invio in corso…',
     successTitle: 'Grazie per avermi scritto.',
     successText: 'Ho ricevuto il tuo messaggio, ti rispondo il prima possibile.',
-    errorGeneric: "Qualcosa è andato storto durante l'invio. Riprova tra qualche istante.",
-    errorNetwork: 'Errore di rete. Controlla la connessione e riprova.',
+    /* Le chiavi sono i codici di lib/contactForm.js */
+    errors: {
+      name: { empty: 'Scrivi il tuo nome, così so come chiamarti.' },
+      email: {
+        empty: 'Scrivi la tua email, così posso risponderti.',
+        noAt: 'Manca la @, per esempio nome@gmail.com.',
+        noName: 'Manca la parte prima della @, per esempio nome@gmail.com.',
+        noDomain: 'Manca il dominio dopo la @, per esempio nome@gmail.com.',
+        invalid: "Controlla l'email: dev'essere come nome@gmail.com, senza spazi.",
+      },
+      message: { empty: 'Scrivi un messaggio: bastano due righe.' },
+    },
+    failures: {
+      limit: 'Troppi invii in poco tempo. Riprova tra qualche minuto',
+      server: 'Il messaggio non è partito. Riprova tra qualche minuto',
+      network: "Non riesco a confermare l'invio. Controlla la connessione e riprova",
+    },
+    /* Chiude ogni errore d'invio, seguito dall'indirizzo email */
+    writeMe: ', oppure scrivimi a ',
   },
 }

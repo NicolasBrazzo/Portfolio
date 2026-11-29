@@ -228,6 +228,13 @@
   text-shadow: 0 0 18px var(--color-ground), 0 0 4px var(--color-ground);
 }
 
+/* Il punto di luce che chiude una frase, in proporzione al testo */
+@utility spark-period {
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.06em;
+}
+
 /* Il filo di luce da 1px sul bordo alto di cornici e pannelli */
 @utility edge-light {
   position: relative;

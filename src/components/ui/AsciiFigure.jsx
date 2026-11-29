@@ -10,8 +10,10 @@ import { createAsciiFigure } from '@/lib/ascii'
  *            funzione che restituisce un canvas. Se cambia e la figura è
  *            "live", si ricompone nella nuova
  * - ramp   → "main" | "code" | "human" | "backdrop"
- * - layout → "photo" | "icon" | "hand" | "figure" (vedi lib/ascii/layouts.js)
- * - step   → passo dei caratteri in px: più piccolo, più dettaglio
+ * - layout → "photo" | "icon" | "hand" | "figure" | "field" (vedi
+ *            lib/ascii/layouts.js)
+ * - step   → passo dei caratteri in px: più piccolo, più dettaglio.
+ *            4–7 per le figure, 13 per i campi di sfondo
  * - motion → "static": già composta e ferma. "live": si compone all'arrivo
  *            e reagisce al mouse (solo nella hero)
  * - radius → raggio d'azione del mouse in px, 0 = non reagisce
