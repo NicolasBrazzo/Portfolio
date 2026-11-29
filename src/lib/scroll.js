@@ -13,6 +13,12 @@ export const setLenis = (instance) => {
 
 export const getLenis = () => lenis
 
+/** Porta subito la pagina a una posizione in px, senza animazione. */
+export function scrollToY(top) {
+  if (lenis) lenis.scrollTo(top, { immediate: true })
+  else window.scrollTo({ top, behavior: 'instant' })
+}
+
 /* Altezza della navbar fissa: le ancore non finiscono sotto la barra */
 const NAV_OFFSET = -72
 

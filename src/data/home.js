@@ -49,8 +49,9 @@ export const SKILLS_SECTION = {
 }
 
 export const JOURNEY_SECTION = {
-  index: '03 / Percorso',
-  title: { text: 'Da autodidatta a', hand: 'developer' },
+  title: 'Chi sono',
+  hint: 'Scorri',
+  photoPlaceholder: 'Foto in arrivo',
 }
 
 export const CONTACT_SECTION = {

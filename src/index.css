@@ -254,6 +254,35 @@
   background-position: center;
 }
 
+/* La griglia dei segnaposto delle foto, più fitta */
+@utility slot-grid {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Tutta la finestra sotto la navbar (h-18). svh: sui tablet non cambia
+   quando la barra del browser appare o scompare */
+@utility below-nav {
+  height: calc(100svh - var(--spacing) * 18);
+}
+
+/* Le tacche del righello: una ogni 28px, alte 8px, sotto la linea base */
+@utility ruler-ticks {
+  background: repeating-linear-gradient(90deg, var(--color-tick) 0 1px, transparent 1px 28px) 0 4px / 100% 8px no-repeat;
+}
+
+/* La freccia di "Scorri", che si sposta di 4px */
+@utility nudge-x {
+  animation: nudge-x 1.8s ease-in-out infinite;
+}
+
+@keyframes nudge-x {
+  0%, 100% { translate: 0; }
+  50% { translate: var(--spacing); }
+}
+
 /* L'ingrandimento del 2,5% dell'immagine all'hover */
 @utility media-zoom {
   scale: 1.025;
