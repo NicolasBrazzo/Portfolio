@@ -1,27 +1,27 @@
 /**
- * Gruppi della scheda competenze, nell'ordine in cui appaiono.
- * `highlighted` mette in risalto la colonna (strumenti AI).
+ * Lo stack classico, un livello di confidenza per gruppo, con i nomi in
+ * ordine di importanza. `level` decide l'aspetto (vedi ToolList).
  */
-export const SKILL_GROUPS = [
+export const STACK_TIERS = [
   {
-    id: 'core',
+    level: 'daily',
     title: 'Uso ogni giorno',
     items: ['React', 'JavaScript', 'Tailwind', 'Figma', 'HTML & CSS', 'Git & GitHub'],
   },
   {
-    id: 'comfort',
+    level: 'confident',
     title: 'Con sicurezza',
     items: ['TypeScript', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Docker'],
   },
   {
-    id: 'learning',
+    level: 'learning',
     title: 'Sto imparando',
     items: ['GraphQL', 'AWS', 'Python', 'Rust', 'Go'],
   },
-  {
-    id: 'ai',
-    title: 'Strumenti AI',
-    items: ['Claude', 'ChatGPT', 'Lovable', 'Gemini'],
-    highlighted: true,
-  },
 ]
+
+/** Gli strumenti AI: una colonna a parte, non un livello dello stack. */
+export const AI_TOOLS = {
+  title: 'Strumenti AI',
+  items: ['Claude', 'ChatGPT', 'Lovable', 'Gemini'],
+}

@@ -43,9 +43,9 @@ export const PROJECTS_SECTION = {
 }
 
 export const SKILLS_SECTION = {
-  index: '02 / Competenze',
-  title: { text: 'Gli', hand: 'attrezzi' },
-  aside: 'Le tecnologie con cui lavoro ogni giorno, quelle che uso con sicurezza e quelle che sto imparando.',
+  title: 'Stack di sviluppo',
+  horseLabel: 'Cavallo impennato in caratteri ASCII',
+  lead: 'Le tecnologie con cui lavoro ogni giorno, quelle che uso con sicurezza e quelle che sto imparando.',
 }
 
 export const JOURNEY_SECTION = {
