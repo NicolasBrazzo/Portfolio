@@ -151,7 +151,7 @@ export function Contact() {
                 />
 
                 <div className="flex flex-col items-start gap-13 pt-8">
-                  <Button type="submit" icon={sending ? undefined : Send} disabled={sending} magnetic>
+                  <Button type="submit" icon={sending ? undefined : Send} disabled={sending}>
                     {sending ? copy.form.sending : copy.form.submit}
                   </Button>
                   {status === 'error' && (

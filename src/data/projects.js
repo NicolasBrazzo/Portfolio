@@ -76,29 +76,28 @@ export const projects = [
     gallery: [],
   },
   {
-    id: "hub",
-    title: "HUB",
-    tag: "dashboard",
+    id: "design_x_ray",
+    title: "Design X-Ray",
+    tag: "design",
     role: "Personal Project",
     description:
-      "HUB è il centro di controllo personale che uso per gestire progetti, snippet di codice, strumenti e design system in un'unica dashboard veloce e su misura.",
-    stack: ["Next.js", "Prisma", "Tailwind CSS", "shadcn/ui", "Supabase"],
-    liveUrl: "https://snippify.andreasabettaprogrammatore.com/",
-    repoUrl: "https://github.com",
+      "Design X-Ray nasce dall'idea di capire come è costruito un design system di qualunque sito web pubblicato online.",
+    stack: ["React Ts", "Node Js Express", "Tailwind CSS", "PlayWright"],
+    liveUrl: "https://designxray.up.railway.app/",
+    repoUrl: "https://github.com/NicolasBrazzo/Design_XRAY",
     image: null,
     featured: true,
     year: "2026",
-    duration: "4 settimane",
+    duration: "3 settimane",
     client: "My personal project",
     overview:
-      "HUB è il centro di controllo personale che uso per gestire progetti, snippet di codice, strumenti e design system in un'unica dashboard veloce e su misura.",
+      "Design X-Ray ",
     challenge:
-      "Gestisco in parallelo più progetti personali e freelance, ognuno con le proprie note, task e link utili: avevo bisogno di un solo posto per tenere tutto sotto controllo, senza passare tra fogli sparsi, bookmark e app diverse. Volevo anche uno spazio dove archiviare snippet di codice e componenti UI riutilizzabili, per non riscrivere due volte la stessa soluzione.",
-    solution:
-      "Ho costruito una dashboard con Next.js 16 (App Router e React Server Components) e Prisma 7 collegato a Supabase tramite driver adapter, con le mutazioni gestite interamente da Server Actions invece che da API routes. L'interfaccia usa shadcn/ui insieme a un design system custom, con syntax highlighting lato server (Shiki) per gli snippet e una navigazione configurabile da un'unica fonte di verità.",
+      "Ho imparato la logica dietro ad una libreria imprtante come PlayWright non solo lato test ma anche come funziona per il web scraping trmite il suo browser Chromeium",
+    solution: "",
     features: [
       {
-        title: "To-do per ogni progetto",
+        title: "Ricerca di un design system",
         description:
           "Ogni progetto ha la propria lista di attività con priorità, stato e scadenze, per non perdere di vista cosa manca per portarlo a termine.",
       },

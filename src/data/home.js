@@ -7,29 +7,11 @@
  */
 
 export const HERO = {
-  corners: {
-    left: ['Nicolas Brazzo', 'Frontend developer'],
-    center: ['Base', 'Full stack · React / Node'],
-    right: ['Portfolio', 'Edizione 2026'],
-  },
-  /* Tre righe del titolo: la seconda ha la parola a mano + quella a
-     contorno, la terza la parola cerchiata a matita. */
-  headline: {
-    first: 'Costruisco',
-    hand: 'interfacce',
-    outline: 'vive',
-    lead: 'con',
-    circled: 'cura',
-  },
-  note: ['al pixel, e anche', 'dentro al codice'],
-  intro: {
-    before: 'Sono Nicolas, ',
-    strong: 'frontend developer',
-    after:
-      " con una formazione full stack. Disegno e sviluppo interfacce in React, dal database all'ultimo dettaglio dell'interfaccia.",
-  },
-  ctaPrimary: 'Vedi i lavori',
-  ctaSecondary: 'Scarica il CV',
+  label: 'Nicolas Brazzo, portfolio',
+  role: 'Web Developer',
+  roleAccent: 'Frontend',
+  title: 'Portfolio',
+  portraitLabel: 'Ritratto di Nicolas Brazzo composto da caratteri ASCII',
 }
 
 export const MARQUEE = {

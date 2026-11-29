@@ -26,10 +26,10 @@ export function ProjectNext() {
             {copy.text}
           </p>
           <div data-reveal className="flex flex-wrap gap-13">
-            <Button as={Link} to="/#contatti" icon={ArrowRight} magnetic>
+            <Button as={Link} to="/#contatti" icon={ArrowRight}>
               {copy.contact}
             </Button>
-            <Button as={Link} to="/#progetti" variant="outline" magnetic>
+            <Button as={Link} to="/#progetti" variant="ghost">
               <ArrowLeft aria-hidden size={16} strokeWidth={1.75} />
               {copy.others}
             </Button>

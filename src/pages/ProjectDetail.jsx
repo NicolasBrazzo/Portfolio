@@ -22,7 +22,7 @@ function NotFound() {
         <Label tone="accent">{copy.label}</Label>
         <h1 className="m-0 font-display text-title font-extrabold">{copy.title}</h1>
         <p className="m-0 max-w-[48ch] text-fg-2">{copy.text}</p>
-        <Button as={Link} to="/" variant="outline">
+        <Button as={Link} to="/" variant="ghost">
           {copy.back}
         </Button>
       </Container>

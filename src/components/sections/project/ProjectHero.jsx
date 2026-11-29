@@ -71,7 +71,7 @@ export function ProjectHero({ project }) {
         {(project.liveUrl || project.repoUrl) && (
           <div data-reveal className="flex flex-wrap gap-13">
             {project.liveUrl && (
-              <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" icon={ArrowUpRight} magnetic>
+              <Button as="a" href={project.liveUrl} target="_blank" rel="noopener noreferrer" icon={ArrowUpRight}>
                 {copy.visit}
               </Button>
             )}
@@ -81,9 +81,8 @@ export function ProjectHero({ project }) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="outline"
+                variant="ghost"
                 icon={ArrowUpRight}
-                magnetic
               >
                 {copy.code}
               </Button>

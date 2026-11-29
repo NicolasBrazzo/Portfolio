@@ -184,6 +184,22 @@
   color: transparent;
 }
 
+/* Le luci: nebula in alto a sinistra della hero, beam in diagonale (sfocato
+   di 46px, come da token), halo dietro le figure ASCII */
+@utility light-nebula {
+  background-image: radial-gradient(1100px 720px at 6% -12%, var(--color-nebula), transparent 62%);
+}
+
+@utility light-beam {
+  background-image: linear-gradient(118deg, var(--color-beam), transparent 52%);
+  filter: blur(46px);
+  transform: rotate(-6deg);
+}
+
+@utility halo {
+  background-image: radial-gradient(closest-side, var(--color-halo), transparent);
+}
+
 /* Il filo di luce da 1px sul bordo alto di cornici e pannelli */
 @utility edge-light {
   position: relative;
