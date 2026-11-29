@@ -1,9 +1,6 @@
 /**
  * Testi della home. I componenti in components/sections/home leggono
  * solo da qui: per cambiare il copy non serve toccare il JSX.
- *
- * Convenzione per i titoli: { text, hand } — `hand` è la parola in
- * corsivo accento, sottolineata a matita.
  */
 
 export const HERO = {
@@ -20,18 +17,6 @@ export const CLAIM = {
   humanLabel: 'Mano umana in caratteri ASCII, il design',
   ctaPrimary: 'Conosciamoci',
   ctaSecondary: 'Vedi i progetti',
-}
-
-export const MARQUEE = {
-  label: 'Ambiti di lavoro',
-  items: ['React', 'Interfacce', 'Node & Express', 'Design system', 'Tailwind', 'Figma', 'Motion'],
-}
-
-export const APPROACH = {
-  index: '[ Approccio ]',
-  before: 'Vivo nel punto in cui ',
-  hand: 'il design incontra il codice.',
-  after: ' Do la stessa attenzione a come una cosa appare e a come è fatta dentro.',
 }
 
 export const PROJECTS_SECTION = {
