@@ -96,12 +96,12 @@ export function Hero() {
           >
             <Button
               as="a"
-              href="#lavori"
+              href="#progetti"
               icon={ArrowRight}
               magnetic
               onClick={(e) => {
                 e.preventDefault()
-                scrollToTarget('#lavori')
+                scrollToTarget('#progetti')
               }}
             >
               {HERO.ctaPrimary}

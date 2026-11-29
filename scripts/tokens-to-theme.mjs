@@ -52,7 +52,7 @@ for (const group of tokens.type.groups) {
     const fluid = FLUID[s.name]
     const size = fluid ? `clamp(${fluid[0]}, ${fluid[1]}, ${px(s.fontSize)})` : px(s.fontSize)
     out(`  --text-${s.name}: ${size};`)
-    if (s.lineHeight != null) out(`  --text-${s.name}--line-height: ${px(s.lineHeight)};`)
+    if (s.lineHeight != null) out(`  --text-${s.name}--line-height: ${s.lineHeight};`)
     if (s.letterSpacing != null) out(`  --text-${s.name}--letter-spacing: ${s.letterSpacing};`)
     if (s.fontWeight != null) out(`  --text-${s.name}--font-weight: ${s.fontWeight};`)
   }

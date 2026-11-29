@@ -19,7 +19,7 @@ export function Projects() {
   const copy = PROJECTS_SECTION
 
   return (
-    <Section id="lavori" ref={ref}>
+    <Section id="progetti" ref={ref}>
       <Container>
         <SectionHeader index={copy.index} title={copy.title} aside={copy.aside} className="mb-55 lg:mb-89" />
 

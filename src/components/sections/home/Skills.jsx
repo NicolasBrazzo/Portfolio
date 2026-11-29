@@ -13,7 +13,7 @@ export function Skills() {
   useReveal(ref)
 
   return (
-    <Section id="competenze" ref={ref}>
+    <Section id="stack" ref={ref}>
       <Container>
         <SectionHeader
           index={SKILLS_SECTION.index}

@@ -29,7 +29,7 @@ export function ProjectNext() {
             <Button as={Link} to="/#contatti" icon={ArrowRight} magnetic>
               {copy.contact}
             </Button>
-            <Button as={Link} to="/#lavori" variant="outline" magnetic>
+            <Button as={Link} to="/#progetti" variant="outline" magnetic>
               <ArrowLeft aria-hidden size={16} strokeWidth={1.75} />
               {copy.others}
             </Button>

@@ -10,7 +10,7 @@ import { getLenis, scrollToTarget, setLenis } from '../../lib/scroll'
  * ScrollTrigger legge sempre la posizione giusta. Sotto reduced motion
  * resta lo scroll nativo.
  *
- * Gestisce anche il cambio di rotta: con un hash (/#lavori) scorre
+ * Gestisce anche il cambio di rotta: con un hash (/#progetti) scorre
  * all'ancora, altrimenti torna in cima.
  */
 export function SmoothScroll() {

@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { cx } from '../../lib/cx'
-import { getLenis, scrollToTarget } from '../../lib/scroll'
-import { Container } from '../ui/Container'
-import { Label } from '../ui/Label'
-import { LiveDot } from '../ui/LiveDot'
-import { NAV_COPY, NAV_LINKS } from '../../constants/site'
+import { ArrowDown, Menu, X } from 'lucide-react'
+import { cx } from '@/lib/cx'
+import { getLenis, scrollToTarget } from '@/lib/scroll'
+import { CV_FILENAME, NAV_COPY, NAV_LINKS, OWNER } from '@/constants/site'
+import cvUrl from '@/assets/Nicolas Brazzo Frontend Developer · React.pdf?url'
+
+const SECTION_IDS = NAV_LINKS.map((link) => link.id)
 
 /** Sezione attualmente in vista, letta con IntersectionObserver. */
 function useActiveSection(ids, enabled) {
@@ -31,29 +32,59 @@ function useActiveSection(ids, enabled) {
   return enabled ? active : null
 }
 
-const SECTION_IDS = NAV_LINKS.map((link) => link.id)
+function lockScroll() {
+  getLenis()?.stop()
+  document.body.style.overflow = 'hidden'
+}
+
+function unlockScroll() {
+  getLenis()?.start()
+  document.body.style.overflow = ''
+}
+
+/** Menu mobile aperto: blocca lo scroll, si chiude con Esc e quando si torna sopra il breakpoint. */
+function useMenuLock(open, close) {
+  useEffect(() => {
+    if (!open) return
+    lockScroll()
+
+    const breakpoint = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-md').trim()
+    const desktop = window.matchMedia(`(min-width: ${breakpoint})`)
+    const onResize = () => desktop.matches && close()
+    const onKey = (event) => event.key === 'Escape' && close()
+
+    window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onResize)
+    return () => {
+      unlockScroll()
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onResize)
+    }
+  }, [open, close])
+}
+
+/** Link testuale al CV. Il display lo decide chi lo usa (hidden/inline-flex). */
+function CvLink({ className }) {
+  return (
+    <a
+      href={cvUrl}
+      download={CV_FILENAME}
+      className={cx('label min-h-11 items-center gap-2 text-lavender-text no-underline', className)}
+    >
+      {NAV_COPY.cv}
+      <ArrowDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
+    </a>
+  )
+}
 
 export function Navbar() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const active = useActiveSection(SECTION_IDS, isHome)
   const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
 
-  /* Menu mobile aperto: blocca lo scroll, sia Lenis che nativo */
-  useEffect(() => {
-    const lenis = getLenis()
-    if (menuOpen) {
-      lenis?.stop()
-      document.body.style.overflow = 'hidden'
-    } else {
-      lenis?.start()
-      document.body.style.overflow = ''
-    }
-    return () => {
-      lenis?.start()
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
+  useMenuLock(menuOpen, closeMenu)
 
   /* In home le ancore scorrono sul posto; dalle altre pagine il Link
      porta a /#id e ci pensa SmoothScroll. */
@@ -61,46 +92,46 @@ export function Navbar() {
     setMenuOpen(false)
     if (!isHome) return
     event.preventDefault()
+    // Lo sblocco dell'effetto arriva dopo il render: Lenis ancora fermo ignorerebbe lo scroll.
+    unlockScroll()
     scrollToTarget(`#${id}`)
   }
 
   return (
-    <header className="sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-line bg-void/70 backdrop-blur-md">
-      <Container className="flex h-(--nav-h) items-center justify-between gap-21">
-        <Link
-          to="/"
-          onClick={(e) => handleNav(e, 'top')}
-          className="font-display text-xl font-extrabold tracking-[-0.04em] text-fg no-underline"
-        >
-          NB<span className="text-accent">.</span>
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 border-b border-line bg-veil backdrop-blur-sm">
+        <div className="gutter mx-auto flex h-18 max-w-content items-center justify-between gap-6">
+          <Link
+            to="/"
+            onClick={(e) => handleNav(e, 'top')}
+            className="text-body-lg font-semibold tracking-tight whitespace-nowrap text-ink no-underline"
+          >
+            {OWNER}
+          </Link>
 
-        <nav aria-label="Sezioni" className="hidden items-center gap-34 md:flex">
-          {NAV_LINKS.map(({ index, label, id }) => (
-            <Link
-              key={id}
-              to={`/#${id}`}
-              onClick={(e) => handleNav(e, id)}
-              aria-current={active === id ? 'true' : undefined}
-              className={cx(
-                'u-label relative py-5 no-underline transition-colors duration-(--duration-micro)',
-                'after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-accent',
-                'after:origin-right after:scale-x-0 after:transition-transform after:duration-700 after:ease-out-expo',
-                'hover:text-fg hover:after:origin-left hover:after:scale-x-100',
-                active === id ? 'text-fg after:origin-left after:scale-x-100' : 'text-fg-2',
-              )}
-            >
-              <span className="mr-5 text-fg-3">{index}</span>
-              {label}
-            </Link>
-          ))}
-        </nav>
+          <nav aria-label="Sezioni" className="hidden md:block">
+            <ul className="m-0 flex list-none items-center gap-8 p-0">
+              {NAV_LINKS.map(({ label, id }) => (
+                <li key={id}>
+                  <Link
+                    to={`/#${id}`}
+                    onClick={(e) => handleNav(e, id)}
+                    aria-current={active === id ? 'true' : undefined}
+                    className={cx(
+                      'label relative inline-flex min-h-11 items-center no-underline transition-colors duration-200 hover:text-ink',
+                      'after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:bg-lavender-text after:opacity-0',
+                      'aria-[current=true]:after:opacity-100',
+                      active === id ? 'text-ink' : 'text-ink-muted',
+                    )}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-21">
-          <Label tone="muted" className="hidden items-center gap-8 sm:inline-flex">
-            <LiveDot />
-            {NAV_COPY.status}
-          </Label>
+          <CvLink className="hidden md:inline-flex" />
 
           <button
             type="button"
@@ -108,46 +139,41 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? NAV_COPY.closeMenu : NAV_COPY.openMenu}
-            className="flex size-34 cursor-pointer flex-col items-center justify-center gap-5 border-0 bg-transparent md:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-line-strong bg-lift text-ink md:hidden"
           >
-            <span
-              className={cx(
-                'block h-px w-21 bg-fg transition-transform duration-(--duration-micro) ease-out-expo',
-                menuOpen && 'translate-y-[3px] rotate-45',
-              )}
-            />
-            <span
-              className={cx(
-                'block h-px w-21 bg-fg transition-transform duration-(--duration-micro) ease-out-expo',
-                menuOpen && '-translate-y-[3px] -rotate-45',
-              )}
-            />
+            {menuOpen ? (
+              <X aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
+            ) : (
+              <Menu aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
+            )}
           </button>
         </div>
-      </Container>
+      </header>
 
+      {/* Fuori dall'header: il suo backdrop-filter farebbe da contenitore al position fixed */}
       <nav
         id="mobile-menu"
         aria-label="Sezioni"
         inert={!menuOpen}
         className={cx(
-          'fixed inset-x-0 top-(--nav-h) bottom-0 flex flex-col justify-center gap-21 bg-void u-gutter md:hidden',
-          'transition-opacity duration-(--duration-micro)',
+          'gutter fixed inset-x-0 top-18 bottom-0 z-50 flex flex-col gap-2 overflow-y-auto bg-ground py-8 md:hidden',
+          'transition-opacity duration-200',
           menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
-        {NAV_LINKS.map(({ index, label, id }) => (
+        {NAV_LINKS.map(({ label, id }) => (
           <Link
             key={id}
             to={`/#${id}`}
             onClick={(e) => handleNav(e, id)}
-            className="flex items-baseline gap-13 font-display text-title font-extrabold text-fg no-underline"
+            aria-current={active === id ? 'true' : undefined}
+            className="text-grad-front flex min-h-14 items-center text-title no-underline"
           >
-            <Label>{index}</Label>
             {label}
           </Link>
         ))}
+        <CvLink className="mt-4 inline-flex self-start" />
       </nav>
-    </header>
+    </>
   )
 }

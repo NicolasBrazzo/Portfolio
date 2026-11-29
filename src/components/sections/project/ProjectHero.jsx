@@ -26,7 +26,7 @@ export function ProjectHero({ project }) {
     <Section ref={ref} className="pt-89 lg:pt-144">
       <Container className="flex flex-col gap-55">
         <Link
-          to="/#lavori"
+          to="/#progetti"
           className="u-label group inline-flex w-fit items-center gap-8 text-fg-2 no-underline transition-colors duration-(--duration-micro) hover:text-accent"
         >
           <ArrowLeft

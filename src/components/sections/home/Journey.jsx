@@ -13,7 +13,7 @@ export function Journey() {
   useReveal(ref)
 
   return (
-    <Section id="percorso" ref={ref}>
+    <Section id="chi-sono" ref={ref}>
       <Container>
         <SectionHeader
           index={JOURNEY_SECTION.index}
