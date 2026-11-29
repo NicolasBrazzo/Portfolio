@@ -1,13 +1,13 @@
-import { cx } from '../../lib/cx'
+import { cx } from '@/lib/cx'
 
-/** Scheda tecnica etichetta → valore, allineata in due colonne. */
+/** Metadati nome → valore (Anno, Stack), allineati in due colonne. */
 export function SpecList({ items, className }) {
   return (
-    <dl className={cx('m-0 grid grid-cols-[auto_1fr] gap-x-21 gap-y-8', className)}>
+    <dl className={cx('m-0 flex flex-col gap-2', className)}>
       {items.map(({ label, value }) => (
-        <div key={label} className="contents">
-          <dt className="u-label text-fg-3">{label}</dt>
-          <dd className="m-0 font-mono text-micro text-fg-2">{value}</dd>
+        <div key={label} className="flex items-baseline gap-6">
+          <dt className="label min-w-12 shrink-0 text-ink-faint">{label}</dt>
+          <dd className="m-0 font-mono text-meta text-ink">{value}</dd>
         </div>
       ))}
     </dl>

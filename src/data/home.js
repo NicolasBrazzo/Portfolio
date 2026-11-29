@@ -14,6 +14,14 @@ export const HERO = {
   portraitLabel: 'Ritratto di Nicolas Brazzo composto da caratteri ASCII',
 }
 
+export const CLAIM = {
+  title: 'Partendo dal design realizzo siti web e applicazioni fatte per durare nel tempo',
+  robotLabel: 'Mano robotica in caratteri ASCII, il codice',
+  humanLabel: 'Mano umana in caratteri ASCII, il design',
+  ctaPrimary: 'Conosciamoci',
+  ctaSecondary: 'Vedi i progetti',
+}
+
 export const MARQUEE = {
   label: 'Ambiti di lavoro',
   items: ['React', 'Interfacce', 'Node & Express', 'Design system', 'Tailwind', 'Figma', 'Motion'],
@@ -27,13 +35,11 @@ export const APPROACH = {
 }
 
 export const PROJECTS_SECTION = {
-  index: '01 / Lavori',
-  title: { text: 'Progetti', hand: 'scelti' },
-  aside: 'Tre progetti personali progettati e sviluppati da zero, dal frontend al back-end.',
+  title: 'Progetti selezionati',
+  lead: 'Tre progetti personali progettati e sviluppati da zero, dal frontend al back-end.',
   cta: 'Apri il caso studio',
-  placeholder: 'Immagine in arrivo',
-  liveNote: 'Live',
-  specLabels: { year: 'Anno', role: 'Ruolo', stack: 'Stack' },
+  placeholder: 'Anteprima in arrivo',
+  specLabels: { year: 'Anno', stack: 'Stack' },
 }
 
 export const SKILLS_SECTION = {

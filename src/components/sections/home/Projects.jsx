@@ -1,48 +1,47 @@
-import { useRef } from 'react'
-import { useReveal } from '../../../hooks/useReveal'
-import { Container } from '../../ui/Container'
-import { ProjectRow } from '../../ui/ProjectRow'
-import { Section } from '../../ui/Section'
-import { SectionHeader } from '../../ui/SectionHeader'
-import { projects } from '../../../data/projects'
-import { PROJECTS_SECTION } from '../../../data/home'
+import { BackdropTitle } from '@/components/ui/BackdropTitle'
+import { ProjectRow } from '@/components/ui/ProjectRow'
+import { PROJECTS_SECTION } from '@/data/home'
+import { projects } from '@/data/projects'
 
-const toSpecs = (project, labels) => [
-  { label: labels.year, value: project.year },
-  { label: labels.role, value: project.role },
-  { label: labels.stack, value: project.stack.slice(0, 4).join(' · ') },
+/* Nella riga bastano le tecnologie principali: la lista completa è nel caso studio */
+const MAX_STACK = 4
+
+const toSpecs = ({ year, stack }, labels) => [
+  { label: labels.year, value: year },
+  { label: labels.stack, value: stack.slice(0, MAX_STACK).join(' · ') },
 ]
 
 export function Projects() {
-  const ref = useRef(null)
-  useReveal(ref)
   const copy = PROJECTS_SECTION
 
   return (
-    <Section id="progetti" ref={ref}>
-      <Container>
-        <SectionHeader index={copy.index} title={copy.title} aside={copy.aside} className="mb-55 lg:mb-89" />
+    <section
+      id="progetti"
+      aria-labelledby="projects-title"
+      className="section-y relative mx-auto max-w-page pt-20 lg:pt-24"
+    >
+      <BackdropTitle id="projects-title">{copy.title}</BackdropTitle>
 
-        <div className="flex flex-col border-t border-line">
-          {projects.map((project, i) => (
-            <div key={project.id} data-reveal>
-              <ProjectRow
-                index={`P—${String(i + 1).padStart(2, '0')}`}
-                title={project.title}
-                tag={project.tag}
-                description={project.description}
-                specs={toSpecs(project, copy.specLabels)}
-                image={project.image}
-                imageAlt={`Schermata di ${project.title}`}
-                mediaNote={project.liveUrl ? copy.liveNote : null}
-                placeholder={copy.placeholder}
-                to={`/projects/${project.id}`}
-                cta={copy.cta}
-              />
-            </div>
+      <div className="gutter relative mx-auto mt-8 max-w-content lg:mt-12">
+        <p className="m-0 max-w-85 text-body text-ink-soft">{copy.lead}</p>
+
+        <div className="mt-10 lg:mt-18">
+          {projects.map((project) => (
+            <ProjectRow
+              key={project.id}
+              title={project.title}
+              tag={project.tag}
+              description={project.description}
+              specs={toSpecs(project, copy.specLabels)}
+              image={project.image}
+              imageAlt={project.imageAlt}
+              placeholder={copy.placeholder}
+              to={`/projects/${project.id}`}
+              cta={copy.cta}
+            />
           ))}
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   )
 }

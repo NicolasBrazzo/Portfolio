@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from './motion'
+
 /**
  * Accesso condiviso all'istanza Lenis creata da <SmoothScroll />.
  * Chi deve scorrere a un'ancora usa scrollToTarget e non si preoccupa
@@ -24,5 +26,5 @@ export function scrollToTarget(target, { immediate = false } = {}) {
   }
 
   const top = el.getBoundingClientRect().top + window.scrollY + NAV_OFFSET
-  window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })
+  window.scrollTo({ top, behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' })
 }

@@ -93,7 +93,6 @@ export function ProjectHero({ project }) {
         <MediaFrame
           src={project.image}
           alt={`Schermata di ${project.title}`}
-          note={project.liveUrl ? copy.liveNote : null}
           placeholder={copy.placeholder}
           className="mt-34"
         />

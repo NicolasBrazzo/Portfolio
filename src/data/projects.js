@@ -15,6 +15,7 @@ import voltaImg from "../assets/Volta.webp";
  * - liveUrl      → link al sito live (null se non disponibile)
  * - repoUrl      → link al repo GitHub (null se privato)
  * - image        → immagine importata da src/assets (null = placeholder)
+ * - imageAlt     → descrive cosa si vede nell'immagine (serve solo se c'è image)
  * - featured     → true = mostrato in evidenza
  *
  * Campi pagina di dettaglio:
@@ -36,11 +37,12 @@ export const projects = [
     tag: "lettura",
     role: "Full Stack Project",
     description:
-      "Progetto nato per incentivare i giovani a leggere di più, trasformando la lettura in un'esperienza coinvolgente, sociale e gratificante attraverso il monitoraggio del progresso quotidiano.",
+      "Nata per far leggere di più i giovani: trasforma la lettura in un'esperienza sociale e gratificante, seguendo il progresso giorno per giorno.",
     stack: ["React", "Tailwind CSS", "Vite", "Figma", "NodeJS", "Supabase"],
     liveUrl: "https://brz-read-it.vercel.app/",
     repoUrl: "https://github.com/NicolasBrazzo/ReadIt",
     image: readitImg,
+    imageAlt: "Home page di ReadIt: il titolo Read-It sopra un libro aperto su sfondo nero",
     featured: true,
     year: "2025",
     duration: "6 settimane",
@@ -130,6 +132,7 @@ export const projects = [
     liveUrl: "https://frontend-production-0a46.up.railway.app/",
     repoUrl: "https://github.com/NicolasBrazzo/volta",
     image: voltaImg,
+    imageAlt: "Home page di Volta: Prenotazioni intelligenti. Zero pensieri.",
     featured: false,
     year: "2026",
     duration: "In sviluppo",

@@ -1,25 +1,18 @@
-import { useState } from 'react'
-import { cx } from '../../lib/cx'
+import { cx } from '@/lib/cx'
 import { Label } from './Label'
 
 /**
- * Cornice per immagini di progetto, con quote tecniche agli angoli:
- * in alto a sinistra le dimensioni reali dell'immagine (lette al
- * caricamento), in basso a destra un'etichetta libera.
+ * Cornice media 16:10 con il filo di luce in alto. L'immagine è ritagliata
+ * dall'alto. Senza `src` mostra una griglia con il testo `placeholder`.
  *
- * Senza `src` mostra un segnaposto a griglia con `placeholder`.
- * `className` sull'immagine permette effetti guidati dal genitore
+ * `className` e `imageClassName` servono agli effetti guidati dal genitore
  * (es. group-hover).
  */
-export function MediaFrame({ src, alt, note, placeholder, imageClassName, className }) {
-  const [size, setSize] = useState(null)
-
-  const tickClass = 'absolute rounded-sm bg-void/70 px-8 py-3 backdrop-blur-sm'
-
+export function MediaFrame({ src, alt, placeholder, imageClassName, className }) {
   return (
     <div
       className={cx(
-        'relative aspect-[16/10] max-w-full overflow-hidden rounded-md border border-line-strong bg-surface',
+        'edge-light aspect-16/10 overflow-hidden rounded-lg border border-edge bg-surface shadow-frame',
         className,
       )}
     >
@@ -28,22 +21,12 @@ export function MediaFrame({ src, alt, note, placeholder, imageClassName, classN
           src={src}
           alt={alt}
           loading="lazy"
-          onLoad={(e) => setSize(`${e.currentTarget.naturalWidth} × ${e.currentTarget.naturalHeight}`)}
-          className={cx('block size-full object-cover', imageClassName)}
+          className={cx('block size-full object-cover object-top', imageClassName)}
         />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-[size:28px_28px]">
+        <div className="media-grid flex size-full items-center justify-center">
           <Label>{placeholder}</Label>
         </div>
-      )}
-
-      <Label tone="muted" className={cx(tickClass, 'top-13 left-13')}>
-        {size ?? '— × —'}
-      </Label>
-      {note && (
-        <Label tone="muted" className={cx(tickClass, 'right-13 bottom-13')}>
-          {note}
-        </Label>
       )}
     </div>
   )

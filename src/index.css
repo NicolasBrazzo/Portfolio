@@ -143,6 +143,11 @@
   padding-right: max(var(--spacing-gutter), env(safe-area-inset-right, 0px));
 }
 
+/* Padding verticale delle sezioni: da 80px a space-36 */
+@utility section-y {
+  padding-block: clamp(calc(var(--spacing) * 20), 9vw, calc(var(--spacing) * 36));
+}
+
 /* Gradienti dei titoli: i display non hanno mai un colore pieno */
 @utility text-grad-front {
   background-image: linear-gradient(180deg, var(--color-ink-hi) 30%, var(--color-ink-fade) 100%);
@@ -151,7 +156,10 @@
   color: transparent;
 }
 
+/* padding-block: l'interlinea è più bassa delle lettere e il gradiente colora
+   solo il riquadro, quindi senza taglierebbe le discendenti (g, p) */
 @utility text-grad-backdrop {
+  padding-block: 0.04em 0.18em;
   background-image:
     radial-gradient(50% 140% at 50% 0%, var(--color-sheen), transparent 70%),
     linear-gradient(180deg, var(--color-title-back-1) 0%, var(--color-title-back-2) 45%, var(--color-title-back-3) 80%, var(--color-title-back-4) 100%);
@@ -215,6 +223,20 @@
     pointer-events: none;
     background: linear-gradient(90deg, transparent, var(--color-edge-light), transparent);
   }
+}
+
+/* La griglia delle cornici senza immagine */
+@utility media-grid {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+/* L'ingrandimento del 2,5% dell'immagine all'hover */
+@utility media-zoom {
+  scale: 1.025;
 }
 
 /* Il pannello di vetro: uno dei due soli usi del blur, con la navbar */

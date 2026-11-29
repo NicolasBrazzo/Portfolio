@@ -1,67 +1,55 @@
+import { useId } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { cx } from '../../lib/cx'
+import { ArrowLink } from './ArrowLink'
 import { Label } from './Label'
 import { MediaFrame } from './MediaFrame'
 import { SpecList } from './SpecList'
 
 /**
- * Riga progetto: indice, titolo display con parola "a mano", descrizione,
- * scheda tecnica e immagine. All'hover una linea accento attraversa la
- * riga, il titolo scivola e l'immagine va a fuoco.
+ * Riga di un progetto: anteprima a sinistra e informazioni a destra, in
+ * proporzione 1,15 : 1 (23 : 20). Sotto md l'immagine va sopra il testo.
+ * All'hover della riga la cornice si alza e l'immagine si ingrandisce.
  *
- * Con `to` la riga è un link; senza (es. progetto "in arrivo") resta statica.
+ * - tag      → categoria, come etichetta accesa
+ * - specs    → solo Anno e Stack: [{ label, value }]
+ * - image    → null mostra il segnaposto con il testo `placeholder`
+ * - imageAlt → descrive cosa si vede nell'immagine
+ * - to, cta  → indirizzo e testo del link al caso studio
  */
-export function ProjectRow({ index, title, tag, description, specs, image, imageAlt, mediaNote, placeholder, to, cta }) {
-  const Tag = to ? Link : 'div'
+export function ProjectRow({ title, tag, description, specs, image, imageAlt, placeholder, to, cta }) {
+  const titleId = useId()
 
   return (
-    <Tag
-      to={to}
-      className={cx(
-        'group/project relative grid grid-cols-12 gap-x-21 gap-y-34 border-b border-line py-55 text-fg no-underline lg:py-89',
-        'before:absolute before:-top-px before:left-0 before:h-px before:w-full before:origin-left before:scale-x-0 before:bg-accent',
-        'before:transition-transform before:duration-1000 before:ease-out-expo',
-        to && 'hover:before:scale-x-100',
-      )}
+    <article
+      aria-labelledby={titleId}
+      className="group/project flex flex-col gap-7 border-t border-line py-10 last:border-b md:flex-row md:items-center md:gap-10 lg:gap-18 lg:py-18"
     >
-      <Label className="col-span-12 lg:col-span-1 lg:pt-13">{index}</Label>
-
-      <div className="col-span-12 flex min-w-0 flex-col gap-34 lg:col-span-5">
-        <h3 className="m-0 inline-flex flex-wrap items-baseline gap-x-13 font-display text-project font-extrabold transition-transform duration-1000 ease-out-expo group-hover/project:translate-x-8">
-          {title}
-          {tag && (
-            <span className="u-hand text-[0.38em] text-fg-3 transition-colors duration-(--duration-micro) group-hover/project:text-accent">
-              {tag}
-            </span>
-          )}
-        </h3>
-        <p className="m-0 max-w-[46ch] text-fg-2">{description}</p>
-        <SpecList items={specs} />
-        {cta && (
-          <Label
-            tone="muted"
-            className="inline-flex items-center gap-8 transition-colors duration-(--duration-micro) group-hover/project:text-accent"
-          >
-            {cta}
-            <ArrowRight
-              aria-hidden
-              size={14}
-              strokeWidth={1.75}
-              className="transition-transform duration-(--duration-micro) ease-out-expo group-hover/project:translate-x-5"
-            />
-          </Label>
-        )}
+      <div className="md:min-w-0 md:flex-23">
+        <MediaFrame
+          src={image}
+          alt={imageAlt}
+          placeholder={placeholder}
+          className="transition duration-500 ease-frame group-hover/project:border-lavender-faint group-hover/project:shadow-frame-hover motion-safe:group-hover/project:-translate-y-1"
+          imageClassName="transition duration-500 ease-frame motion-safe:group-hover/project:media-zoom"
+        />
       </div>
 
-      <MediaFrame
-        src={image}
-        alt={imageAlt}
-        note={mediaNote}
-        placeholder={placeholder}
-        className="col-span-12 lg:col-span-6"
-        imageClassName="scale-[1.04] brightness-90 saturate-[.85] transition-[transform,filter] duration-1000 ease-out-expo group-hover/project:scale-100 group-hover/project:brightness-100 group-hover/project:saturate-100"
-      />
-    </Tag>
+      <div className="flex flex-col items-start gap-5 md:min-w-0 md:flex-20">
+        <Label tone="accent">{tag}</Label>
+        {/* Il gradiente colora solo il riquadro: pb-2 salva la g e la y, e
+            self-stretch l'ultima lettera, che il tracking negativo farebbe uscire */}
+        <h3 id={titleId} className="text-grad-front m-0 -mb-2 self-stretch pb-2 text-title">
+          {title}
+        </h3>
+        <p className="m-0 max-w-115 text-body-lg text-ink-soft">{description}</p>
+        <SpecList items={specs} />
+        <ArrowLink as={Link} to={to}>
+          <span>
+            {cta}
+            <span className="sr-only"> di {title}</span>
+          </span>
+        </ArrowLink>
+      </div>
+    </article>
   )
 }
