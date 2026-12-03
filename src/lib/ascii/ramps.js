@@ -2,7 +2,7 @@
  * Le quattro rampe del design system. Ogni rampa è una scala di caratteri,
  * dal più scuro al più chiaro, colorata tra due token del tema.
  *
- * - main     → persone, oggetti, icone
+ * - main     → persone, oggetti
  * - code     → ciò che è macchina (la mano robot)
  * - human    → il gesto del designer (la mano umana)
  * - backdrop → figure grandi dietro il testo (il cavallo)

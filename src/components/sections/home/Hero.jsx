@@ -1,8 +1,6 @@
 import { useRef } from 'react'
-import { cx } from '@/lib/cx'
-import { ASCII_ICONS } from '@/lib/ascii'
 import { useFitText } from '@/hooks/useFitText'
-import { useIconRotation } from '@/hooks/useIconRotation'
+import { AsciiDust } from '@/components/ui/AsciiDust'
 import { AsciiFigure } from '@/components/ui/AsciiFigure'
 import { OWNER } from '@/constants/site'
 import { HERO } from '@/data/home'
@@ -10,27 +8,14 @@ import portrait from '@/assets/ascii/ritratto.png'
 
 /* Da md in su gli elementi stanno su un palco 1440 × 1040 (18/13), con le
    posizioni del prototipo scritte come frazioni del palco. Sotto md è una
-   colonna e restano tre icone. */
-const ICON_SLOTS = [
-  'md:top-1/50 md:left-53/200',
-  'md:top-1/50 md:left-119/200',
-  'md:top-169/1000 md:left-12/125',
-  'max-md:hidden md:top-19/100 md:left-161/200',
-  'max-md:hidden md:top-43/100 md:left-1/25',
-  'max-md:hidden md:top-441/1000 md:left-823/1000',
-]
+   colonna. */
 
-/* L'ordine in cui i posti cambiano icona: mai due vicini di seguito */
-const ICON_ORDER = [0, 4, 2, 5, 1, 3]
-
-/* Ingresso sfalsato delle icone, in ms */
-const ICON_DELAY = 450
-const ICON_STAGGER = 140
+/* La polvere parte quando il ritratto ha finito di comporsi, in ms */
+const DUST_DELAY = 2500
 
 export function Hero() {
   const titleRef = useRef(null)
-  const iconsRef = useRef(null)
-  const icons = useIconRotation(iconsRef, { order: ICON_ORDER, total: ASCII_ICONS.length })
+  const portraitRef = useRef(null)
 
   useFitText(titleRef)
 
@@ -52,23 +37,19 @@ export function Hero() {
           <span className="text-lavender-pale">{HERO.roleAccent}</span>
         </p>
 
-        <div ref={iconsRef} aria-hidden="true" className="mt-5 grid w-full grid-cols-3 gap-2.5 md:contents">
-          {ICON_SLOTS.map((position, slot) => (
-            <div key={position} className={cx('h-24 md:absolute md:h-69/500 md:w-7/50', position)}>
-              <AsciiFigure
-                source={ASCII_ICONS[icons[slot]]}
-                layout="icon"
-                motion="live"
-                step={4}
-                radius={44}
-                delay={ICON_DELAY + slot * ICON_STAGGER}
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="max-md:relative max-md:mt-3 max-md:h-95 max-md:w-full md:absolute md:top-111/500 md:left-283/1000 md:h-137/250 md:w-217/500">
+        <div
+          ref={portraitRef}
+          className="max-md:relative max-md:mt-6 max-md:h-95 max-md:w-full md:absolute md:top-111/500 md:left-283/1000 md:h-137/250 md:w-217/500"
+        >
           <div aria-hidden="true" className="halo pointer-events-none absolute -inset-x-3/25 -top-3/50 -bottom-7/50" />
+          {/* Sale verso nome e ruolo: in alto sfuma prima di arrivarci. Su mobile non c'è.
+              Un canvas non si allunga con inset: le misure vanno date */}
+          <AsciiDust
+            source={portrait}
+            anchorRef={portraitRef}
+            delay={DUST_DELAY}
+            className="absolute top-0 -left-1/5 h-full w-7/5 mask-t-from-82% max-md:hidden"
+          />
           <AsciiFigure
             source={portrait}
             motion="live"

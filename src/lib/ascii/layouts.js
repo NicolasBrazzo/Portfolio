@@ -27,17 +27,6 @@ export const LAYOUTS = {
     },
   },
 
-  /* Centrata nei due sensi */
-  icon: {
-    threshold: 0.1,
-    contrast: 1,
-    cloud: 0.3,
-    place({ width, height }, W, H) {
-      const { w, h } = contain(width / height, W * 0.96, H * 0.92)
-      return { x: (W - w) / 2, y: (H - h) / 2, w, h }
-    },
-  },
-
   /* Entra da un lato, con la punta del dito vicino al bordo opposto.
      fit: { side: 'L' | 'R', tip: [x, y] in frazioni della sorgente, fitH: altezza } */
   hand: {

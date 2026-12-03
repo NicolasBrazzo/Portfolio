@@ -3,7 +3,7 @@ import { fontLoaded, fontReady, getGlyphs } from './glyphs'
 import { LAYOUTS } from './layouts'
 import { joinLoop, leaveLoop, pointerNear, STEP } from './loop'
 import { LEVELS } from './ramps'
-import { sampleSource, sourceSize } from './sample'
+import { loadImage, sampleSource, sourceSize } from './sample'
 
 const TAU = Math.PI * 2
 const MAX_DPR = 2
@@ -33,13 +33,6 @@ function shuffle(list) {
     list[j] = item
   }
   return list
-}
-
-async function loadImage(url) {
-  const image = new Image()
-  image.src = url
-  await image.decode()
-  return image
 }
 
 /**

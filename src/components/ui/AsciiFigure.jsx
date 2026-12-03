@@ -10,7 +10,7 @@ import { createAsciiFigure } from '@/lib/ascii'
  *            funzione che restituisce un canvas. Se cambia e la figura è
  *            "live", si ricompone nella nuova
  * - ramp   → "main" | "code" | "human" | "backdrop"
- * - layout → "photo" | "icon" | "hand" | "figure" | "field" (vedi
+ * - layout → "photo" | "hand" | "figure" | "field" (vedi
  *            lib/ascii/layouts.js)
  * - step   → passo dei caratteri in px: più piccolo, più dettaglio.
  *            4–7 per le figure, 13 per i campi di sfondo

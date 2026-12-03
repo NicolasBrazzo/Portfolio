@@ -6,6 +6,14 @@ export const sourceSize = (source) => ({
   height: source.naturalHeight ?? source.height,
 })
 
+/** Un'immagine già decodificata, pronta da disegnare su un canvas. */
+export async function loadImage(url) {
+  const image = new Image()
+  image.src = url
+  await image.decode()
+  return image
+}
+
 /**
  * Riduce la sorgente a una cella ogni `step` px e restituisce i caratteri
  * da disegnare: { x, y, level }. Le celle scure, trasparenti o fuori dal
