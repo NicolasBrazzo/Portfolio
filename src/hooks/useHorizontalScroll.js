@@ -1,9 +1,6 @@
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { scrollToY } from '../lib/scroll'
 
-/* Dove arriva la linea, in frazione della finestra, quando la scena si blocca */
-const LINE_LEAD = 0.62
-
 /**
  * Trasforma lo scroll verticale in orizzontale: un px di scroll sposta la
  * scena di un px. Intanto la linea si disegna e il righello si riempie.
@@ -32,13 +29,6 @@ export function useHorizontalScroll({ rootRef, pinRef, trackRef, lineRef, rulerR
         root.style.setProperty('height', `${pin.offsetHeight + distance()}px`)
       }
 
-      /* Quota di linea già disegnata all'inizio */
-      const drawn = () => {
-        const { paddingLeft } = getComputedStyle(track)
-        const x = pin.clientWidth * LINE_LEAD - parseFloat(paddingLeft) - road.startX
-        return gsap.utils.clamp(0, 1, x / (road.endX - road.startX))
-      }
-
       /* Un'altezza provvisoria prima di misurare: con la sezione ancora bassa
          quella dopo entrerebbe nello schermo e il browser, per tenerla ferma,
          sposterebbe la pagina. Per lo stesso motivo alla fine non si toglie. */
@@ -61,7 +51,8 @@ export function useHorizontalScroll({ rootRef, pinRef, trackRef, lineRef, rulerR
            Serve in entrambi: il valore di partenza si arrotonda a parte */
         .fromTo(
           lineRef.current,
-          { strokeDashoffset: () => 1 - drawn(), autoRound: false },
+          /* All'arrivo la linea si ferma al primo nodo */
+          { strokeDashoffset: 1 - road.firstStop, autoRound: false },
           { strokeDashoffset: 0, autoRound: false },
           0,
         )

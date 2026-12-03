@@ -25,7 +25,7 @@ const VARIANTS = {
 /**
  * Link testuale con la freccia dopo il testo, che si muove all'hover.
  *
- * - variant → "in": porta avanti nel sito, mono maiuscolo con →.
+ * - variant → "in": porta avanti nel sito, maiuscolo con →.
  *             "up": come "in", ma torna a inizio pagina con ↑.
  *             "out": esce dal sito (GitHub, LinkedIn), in sans con ↗
  * - as      → tag o componente (es. "a", Link)

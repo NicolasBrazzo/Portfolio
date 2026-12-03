@@ -8,7 +8,7 @@ const TONES = {
 }
 
 /**
- * Etichetta mono maiuscola. Il testo si scrive in minuscolo normale: il
+ * Etichetta maiuscola. Il testo si scrive in minuscolo normale: il
  * maiuscolo lo mette lo stile. Mai numeri d'ordine o conteggi.
  *
  * - tone → "muted": categorie, titoletti, "Trovami su".

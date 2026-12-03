@@ -46,6 +46,17 @@ function placeStop(points, height, x, y, above) {
   return { x, y, chapter: { left, bottom: height - edge }, tick }
 }
 
+/** Lunghezza del tracciato dall'inizio fino al punto di indice `to`. */
+function pathLength(points, to = points.length - 1) {
+  let length = 0
+  for (let i = 1; i <= to; i++) {
+    const [x1, y1] = points[i - 1]
+    const [x2, y2] = points[i]
+    length += Math.hypot(x2 - x1, y2 - y1)
+  }
+  return length
+}
+
 function buildRoad({ height, startY, nodes, endY, photos, ...rest }) {
   const xs = nodes.map((_, i) => FIRST_NODE_X + i * NODE_STEP)
   const points = [[START_X, startY], ...nodes.map((y, i) => [xs[i], y]), [END_X, endY]]
@@ -54,9 +65,9 @@ function buildRoad({ height, startY, nodes, endY, photos, ...rest }) {
     ...rest,
     width: WIDTH,
     height,
-    startX: START_X,
-    endX: END_X,
     points: points.join(' '),
+    /* Quota di linea, sulla lunghezza totale, che arriva al primo nodo */
+    firstStop: pathLength(points, 1) / pathLength(points),
     stops: nodes.map((y, i) => {
       const stop = placeStop(points, height, xs[i], y, i < ABOVE)
       if (!photos[i]) return stop

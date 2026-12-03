@@ -3,8 +3,9 @@
    nomi di famiglia dei token (design-system/tokens.json):
    nessuna richiesta a Google Fonts.
 
-   - Inter Tight     → tutto il testo e i titoli display
-   - JetBrains Mono  → etichette, metadati, nomi AI, ASCII
+   - Inter Tight     → tutto il testo, etichette comprese
+   - JetBrains Mono  → solo i glifi delle figure ASCII su canvas
+                       (peso 700, vedi src/lib/ascii/glyphs.js)
    ============================================ */
 
 @import "@fontsource/inter-tight/400.css";
@@ -12,6 +13,4 @@
 @import "@fontsource/inter-tight/600.css";
 @import "@fontsource/inter-tight/700.css";
 @import "@fontsource/inter-tight/800.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/700.css";

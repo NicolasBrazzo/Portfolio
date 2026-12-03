@@ -7,7 +7,7 @@ export function SpecList({ items, className }) {
       {items.map(({ label, value }) => (
         <div key={label} className="flex items-baseline gap-6">
           <dt className="label min-w-12 shrink-0 text-ink-faint">{label}</dt>
-          <dd className="m-0 font-mono text-meta text-ink">{value}</dd>
+          <dd className="m-0 text-meta text-ink">{value}</dd>
         </div>
       ))}
     </dl>

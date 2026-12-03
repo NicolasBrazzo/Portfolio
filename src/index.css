@@ -127,9 +127,9 @@
    (design-system/components/components.css è il riferimento)
    ============================================ */
 
-/* Etichetta: mono, maiuscolo, tracking largo. I token testo non portano text-transform. */
+/* Etichetta: sans, maiuscolo, tracking largo. I token testo non portano text-transform. */
 @utility label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);

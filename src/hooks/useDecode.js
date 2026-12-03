@@ -18,8 +18,9 @@ const scramble = (word, shown) => word.slice(0, shown) + Array.from(word.slice(s
  * lettera alla volta. Parte una volta sola, quando metà di `ref` è nello
  * schermo. Sotto reduced motion le parole sono subito quelle finali.
  *
- * Solo con un font mono, così la larghezza non cambia. Il testo che
- * ritorna va nascosto agli screen reader, con accanto la parola vera.
+ * I caratteri casuali non sono larghi come le lettere vere: chi lo usa
+ * fissa la larghezza su quella della parola finale (vedi AiTools). Il
+ * testo che ritorna va nascosto agli screen reader, con accanto la parola vera.
  *
  * `words` va dichiarato fuori dal componente: un array nuovo a ogni
  * render farebbe ripartire la decodifica.
