@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./styles/fonts.css";
 @import "./styles/theme.css";
-@import "./styles/tokens.css";
 
 /* ============================================
    Variabili di shadcn/ui, rimappate sui token del

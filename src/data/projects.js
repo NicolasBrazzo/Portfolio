@@ -26,7 +26,6 @@ import voltaImg from "../assets/Volta.webp";
  * - challenge    → contesto/problema affrontato
  * - solution     → approccio e soluzione adottata
  * - features     → array di feature chiave [{ title, description }]
- * - results      → array di risultati/metriche [{ value, label }]
  * - gallery      → array di immagini extra per la galleria
  */
 
@@ -70,11 +69,6 @@ export const projects = [
           "Feed sociale per condividere libri in corso, recensioni e consigliare letture.",
       },
     ],
-    results: [
-      { value: "+40%", label: "Engagement medio giornaliero" },
-      { value: "95+", label: "Score Lighthouse Performance" },
-      { value: "<1.2s", label: "Time to Interactive" },
-    ],
     gallery: [],
   },
   {
@@ -113,11 +107,6 @@ export const projects = [
         description:
           "Una libreria di componenti UI con showcase interattivo che mostra il codice sorgente reale di ogni elemento, pronta da riusare in nuovi progetti.",
       },
-    ],
-    results: [
-      { value: "8", label: "Sezioni modulari nell'hub" },
-      { value: "60+", label: "Componenti UI riutilizzabili" },
-      { value: "100%", label: "Dark mode e responsive su ogni breakpoint" },
     ],
     gallery: [],
   },
@@ -159,11 +148,6 @@ export const projects = [
         description:
           "Link pubblico brandizzabile dove i clienti prenotano in autonomia, senza necessità di registrazione.",
       },
-    ],
-    results: [
-      { value: "TBD", label: "Pilot in onboarding" },
-      { value: "5", label: "Moduli principali pianificati" },
-      { value: "REST", label: "API documentate con OpenAPI" },
     ],
     gallery: [],
   },

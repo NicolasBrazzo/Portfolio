@@ -1,44 +1,39 @@
-import { useRef } from 'react'
-import { useReveal } from '../../../hooks/useReveal'
-import { Container } from '../../ui/Container'
-import { Label } from '../../ui/Label'
-import { Section } from '../../ui/Section'
-import { SectionHeader } from '../../ui/SectionHeader'
-import { PROJECT_PAGE } from '../../../data/projectPage'
+import { Label } from '@/components/ui/Label'
+import { PROJECT_PAGE } from '@/data/projectPage'
+import { SectionTitle } from './SectionTitle'
 
-/** Panoramica + coppia problema / approccio. */
+const COPY = PROJECT_PAGE
+
+/** Panoramica + coppia problema / approccio, separati da una linea e non da card. */
 export function ProjectOverview({ project }) {
-  const ref = useRef(null)
-  useReveal(ref)
-  const copy = PROJECT_PAGE
-
   const panels = [
-    { label: copy.challenge.label, text: project.challenge },
-    { label: copy.solution.label, text: project.solution },
-  ].filter((panel) => panel.text)
+    { label: COPY.challenge.label, text: project.challenge },
+    { label: COPY.solution.label, text: project.solution },
+  ].filter((panel) => panel.text?.trim())
 
   return (
-    <Section ref={ref}>
-      <Container className="flex flex-col gap-55 lg:gap-89">
-        <SectionHeader index={copy.overview.index} title={copy.overview.title} />
-
-        {project.overview && (
-          <p data-reveal className="m-0 max-w-[60ch] text-lg leading-relaxed tracking-normal text-fg-2 lg:ml-[16.66%]">
-            {project.overview}
-          </p>
+    <section aria-labelledby="overview-title" className="section-y gutter relative mx-auto max-w-content">
+      <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10 lg:gap-18">
+        <div className="flex flex-col md:min-w-0 md:flex-20">
+          <SectionTitle id="overview-title">{COPY.overview.title}</SectionTitle>
+        </div>
+        {project.overview?.trim() && (
+          <p className="m-0 max-w-measure text-body-lg text-ink-soft md:min-w-0 md:flex-23">{project.overview}</p>
         )}
+      </div>
 
-        {panels.length > 0 && (
-          <div className="grid grid-cols-1 gap-21 md:grid-cols-2">
-            {panels.map((panel) => (
-              <div key={panel.label} data-reveal className="flex flex-col gap-21 rounded-md border border-line bg-surface p-34">
-                <Label tone="accent">{panel.label}</Label>
-                <p className="m-0 text-fg-2">{panel.text}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </Container>
-    </Section>
+      {panels.length > 0 && (
+        <div className="mt-14 grid grid-cols-1 gap-x-18 md:grid-cols-2 lg:mt-24">
+          {panels.map((panel) => (
+            <div key={panel.label} className="flex flex-col gap-3 border-t border-line py-6">
+              <Label as="h3" tone="accent" className="m-0">
+                {panel.label}
+              </Label>
+              <p className="m-0 text-body text-ink-soft">{panel.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

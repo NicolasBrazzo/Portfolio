@@ -1,29 +1,19 @@
-import { useRef } from 'react'
-import { useReveal } from '../../../hooks/useReveal'
-import { Container } from '../../ui/Container'
-import { MediaFrame } from '../../ui/MediaFrame'
-import { Section } from '../../ui/Section'
-import { SectionHeader } from '../../ui/SectionHeader'
-import { PROJECT_PAGE } from '../../../data/projectPage'
+import { MediaFrame } from '@/components/ui/MediaFrame'
+import { PROJECT_PAGE } from '@/data/projectPage'
+import { SectionTitle } from './SectionTitle'
+
+const COPY = PROJECT_PAGE.gallery
 
 export function ProjectGallery({ title, images }) {
-  const ref = useRef(null)
-  useReveal(ref)
-  const copy = PROJECT_PAGE.gallery
-
   return (
-    <Section ref={ref}>
-      <Container className="flex flex-col gap-55 lg:gap-89">
-        <SectionHeader index={copy.index} title={copy.title} />
+    <section aria-labelledby="gallery-title" className="section-y gutter relative mx-auto max-w-content">
+      <SectionTitle id="gallery-title">{COPY.title}</SectionTitle>
 
-        <div className="grid grid-cols-1 gap-21 md:grid-cols-2">
-          {images.map((src, i) => (
-            <div key={src} data-reveal>
-              <MediaFrame src={src} alt={`${title}, schermata ${i + 1}`} />
-            </div>
-          ))}
-        </div>
-      </Container>
-    </Section>
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14">
+        {images.map((src, i) => (
+          <MediaFrame key={src} src={src} alt={`${title}, schermata ${i + 1}`} />
+        ))}
+      </div>
+    </section>
   )
 }

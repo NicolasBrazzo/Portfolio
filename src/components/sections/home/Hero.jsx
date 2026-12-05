@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useFitText } from '@/hooks/useFitText'
 import { AsciiDust } from '@/components/ui/AsciiDust'
 import { AsciiFigure } from '@/components/ui/AsciiFigure'
+import { HeroLight } from '@/components/ui/HeroLight'
 import { OWNER } from '@/constants/site'
 import { HERO } from '@/data/home'
 import portrait from '@/assets/ascii/ritratto.png'
@@ -21,13 +22,7 @@ export function Hero() {
 
   return (
     <section aria-label={HERO.label} className="relative overflow-x-clip">
-      {/* Le luci partono da dietro la navbar, alta 18 */}
-      <div
-        aria-hidden="true"
-        className="light-nebula pointer-events-none absolute inset-x-0 -top-18 bottom-0 overflow-clip"
-      >
-        <div className="light-beam absolute -top-3/10 -left-7/50 h-19/20 w-31/50" />
-      </div>
+      <HeroLight />
 
       <div className="relative mx-auto max-w-page max-md:gutter max-md:flex max-md:flex-col max-md:items-center max-md:pt-8 max-md:pb-7 md:aspect-18/13">
         <p className="text-grad-front m-0 text-center text-name md:absolute md:inset-x-0 md:top-77/500">{OWNER}</p>

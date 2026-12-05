@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react'
 import { cx } from '@/lib/cx'
 
 const INTERNAL = 'label gap-2.5 text-lavender-text'
@@ -14,6 +14,12 @@ const VARIANTS = {
     link: INTERNAL,
     arrow: 'motion-safe:group-hover/link:-translate-y-1',
   },
+  /* L'unica freccia prima del testo: indica dove si torna */
+  back: {
+    icon: ArrowLeft,
+    link: `${INTERNAL} flex-row-reverse`,
+    arrow: 'motion-safe:group-hover/link:-translate-x-1',
+  },
   out: {
     icon: ArrowUpRight,
     link: 'gap-2 text-body-lg font-semibold tracking-tight text-ink',
@@ -27,6 +33,8 @@ const VARIANTS = {
  *
  * - variant → "in": porta avanti nel sito, maiuscolo con →.
  *             "up": come "in", ma torna a inizio pagina con ↑.
+ *             "back": come "in", ma torna alla pagina precedente con ←,
+ *             messa prima del testo
  *             "out": esce dal sito (GitHub, LinkedIn), in sans con ↗
  * - as      → tag o componente (es. "a", Link)
  */

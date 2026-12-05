@@ -1,35 +1,28 @@
-import { useRef } from 'react'
-import { useReveal } from '../../../hooks/useReveal'
-import { Container } from '../../ui/Container'
-import { Label } from '../../ui/Label'
-import { Section } from '../../ui/Section'
-import { SectionHeader } from '../../ui/SectionHeader'
-import { PROJECT_PAGE } from '../../../data/projectPage'
+import { PROJECT_PAGE } from '@/data/projectPage'
+import { SectionTitle } from './SectionTitle'
 
+const COPY = PROJECT_PAGE.features
+
+/** Le funzionalità come righe separate da una linea: niente numeri, niente card. */
 export function ProjectFeatures({ features }) {
-  const ref = useRef(null)
-  useReveal(ref)
-  const copy = PROJECT_PAGE.features
-
   return (
-    <Section ref={ref}>
-      <Container className="flex flex-col gap-55 lg:gap-89">
-        <SectionHeader index={copy.index} title={copy.title} aside={copy.aside} underline={1} />
+    <section aria-labelledby="features-title" className="section-y gutter relative mx-auto max-w-content">
+      <div className="flex flex-col items-start gap-5">
+        <SectionTitle id="features-title">{COPY.title}</SectionTitle>
+        <p className="m-0 max-w-85 text-body text-ink-soft">{COPY.lead}</p>
+      </div>
 
-        <ol className="m-0 grid list-none grid-cols-1 border-t border-line p-0 md:grid-cols-3">
-          {features.map((feature, i) => (
-            <li
-              key={feature.title}
-              data-reveal
-              className="flex flex-col gap-13 border-b border-line py-34 md:border-r md:border-b-0 md:px-34 md:first:pl-0 md:last:border-r-0"
-            >
-              <Label tone="accent">{String(i + 1).padStart(2, '0')}</Label>
-              <h3 className="m-0 font-display text-xl font-semibold">{feature.title}</h3>
-              <p className="m-0 text-fg-2">{feature.description}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </Section>
+      <ul className="m-0 mt-10 list-none p-0 lg:mt-14">
+        {features.map((feature) => (
+          <li
+            key={feature.title}
+            className="flex flex-col gap-3 border-t border-line py-6 last:border-b md:flex-row md:items-baseline md:gap-10 lg:gap-18 lg:py-8"
+          >
+            <h3 className="m-0 text-heading text-ink-bright md:min-w-0 md:flex-20">{feature.title}</h3>
+            <p className="m-0 max-w-measure text-body text-ink-soft md:min-w-0 md:flex-23">{feature.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

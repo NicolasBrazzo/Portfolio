@@ -1,41 +1,37 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useReveal } from '../../../hooks/useReveal'
-import { Button } from '../../ui/Button'
-import { Container } from '../../ui/Container'
-import { Label } from '../../ui/Label'
-import { Section } from '../../ui/Section'
-import { PROJECT_PAGE } from '../../../data/projectPage'
+import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Spark } from '@/components/ui/Spark'
+import { PROJECT_PAGE } from '@/data/projectPage'
 
-/** Chiusura della pagina progetto: torna ai lavori o scrivimi. */
+const COPY = PROJECT_PAGE.next
+
+/** Chiusura della pagina progetto: scrivimi o torna agli altri lavori. */
 export function ProjectNext() {
-  const ref = useRef(null)
-  useReveal(ref)
-  const copy = PROJECT_PAGE.next
-
   return (
-    <Section ref={ref}>
-      <Container>
-        <div className="flex flex-col items-start gap-34 border-t border-line pt-89">
-          <Label tone="accent">{copy.label}</Label>
-          <h2 data-reveal className="m-0 font-display text-title font-extrabold">
-            {copy.headline} <span className="u-hand text-accent">{copy.hand}</span>
-          </h2>
-          <p data-reveal className="m-0 max-w-[48ch] text-fg-2">
-            {copy.text}
-          </p>
-          <div data-reveal className="flex flex-wrap gap-13">
-            <Button as={Link} to="/#contatti" icon={ArrowRight}>
-              {copy.contact}
-            </Button>
-            <Button as={Link} to="/#progetti" variant="ghost">
-              <ArrowLeft aria-hidden size={16} strokeWidth={1.75} />
-              {copy.others}
-            </Button>
-          </div>
+    <section aria-labelledby="next-title" className="relative overflow-x-clip">
+      <div aria-hidden="true" className="halo pointer-events-none absolute inset-x-1/5 inset-y-0 opacity-70" />
+
+      <div className="section-y gutter relative mx-auto flex max-w-content flex-col items-start gap-8 border-t border-line">
+        {/* Come il titolo dei contatti: pb-2 salva le discendenti dal gradiente */}
+        <h2 id="next-title" className="m-0 text-title">
+          <span className="text-grad-front inline-block pb-2">{COPY.headline[0]}</span>{' '}
+          <span className="text-grad-accent relative inline-block pb-2">
+            {COPY.headline[1]}
+            <span className="sr-only">.</span>
+            <Spark size="period" />
+          </span>
+        </h2>
+        <p className="m-0 max-w-110 text-body text-ink-soft">{COPY.text}</p>
+        <div className="flex flex-wrap gap-3">
+          <Button as={Link} to="/#contatti" icon={ArrowRight}>
+            {COPY.contact}
+          </Button>
+          <Button as={Link} to="/#progetti" variant="ghost" icon={ArrowRight}>
+            {COPY.others}
+          </Button>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   )
 }

@@ -29,9 +29,8 @@ Il sito sta passando dal vecchio design ("carta e grafite", accento giallo) al n
 
 ## Migrazione
 
-- Si lavora una sezione alla volta, nell'ordine: fondamenta, navbar, hero, claim, progetti, stack, chi sono, contatti, footer, pagina progetto.
-- I componenti non ancora migrati usano ancora le variabili legacy di `src/styles/tokens.css` e classi che il nuovo tema non genera più: finché non sono riscritti, appaiono senza stile. È previsto.
-- Quando l'ultima sezione è migrata: si eliminano `src/styles/tokens.css` e i componenti vecchi non più usati.
+- Completata: tutte le sezioni, pagina progetto compresa, usano il nuovo design. `src/styles/tokens.css` e i componenti del vecchio design sono stati eliminati.
+- La pagina progetto non è nel prototipo: è costruita con le regole del README e i componenti della home. Unica aggiunta fuori dal design system: la variante `back` di `ArrowLink` (freccia ← prima del testo), da riportare in `design-system/components/ArrowLink.md`.
 
 ## Comandi
 

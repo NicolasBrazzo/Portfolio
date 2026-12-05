@@ -1,32 +1,35 @@
 import { Link, useParams } from 'react-router-dom'
-import { PageShell } from '../components/layout/PageShell'
-import { ProjectHero } from '../components/sections/project/ProjectHero'
-import { ProjectOverview } from '../components/sections/project/ProjectOverview'
-import { ProjectFeatures } from '../components/sections/project/ProjectFeatures'
-import { ProjectResults } from '../components/sections/project/ProjectResults'
-import { ProjectGallery } from '../components/sections/project/ProjectGallery'
-import { ProjectNext } from '../components/sections/project/ProjectNext'
-import { Button } from '../components/ui/Button'
-import { Container } from '../components/ui/Container'
-import { Label } from '../components/ui/Label'
-import { Section } from '../components/ui/Section'
-import { projects } from '../data/projects'
-import { PROJECT_PAGE } from '../data/projectPage'
+import { PageShell } from '@/components/layout/PageShell'
+import { ProjectHero } from '@/components/sections/project/ProjectHero'
+import { ProjectOverview } from '@/components/sections/project/ProjectOverview'
+import { ProjectFeatures } from '@/components/sections/project/ProjectFeatures'
+import { ProjectGallery } from '@/components/sections/project/ProjectGallery'
+import { ProjectNext } from '@/components/sections/project/ProjectNext'
+import { ArrowLink } from '@/components/ui/ArrowLink'
+import { HeroLight } from '@/components/ui/HeroLight'
+import { Label } from '@/components/ui/Label'
+import { projects } from '@/data/projects'
+import { PROJECT_PAGE } from '@/data/projectPage'
 
 function NotFound() {
   const copy = PROJECT_PAGE.notFound
 
   return (
-    <Section className="pt-144">
-      <Container className="flex flex-col items-start gap-34">
+    <section aria-labelledby="not-found-title" className="relative overflow-x-clip">
+      <HeroLight />
+
+      <div className="section-y gutter relative mx-auto flex max-w-content flex-col items-start gap-5">
         <Label tone="accent">{copy.label}</Label>
-        <h1 className="m-0 font-display text-title font-extrabold">{copy.title}</h1>
-        <p className="m-0 max-w-[48ch] text-fg-2">{copy.text}</p>
-        <Button as={Link} to="/" variant="ghost">
+        {/* pb-4: il gradiente colora solo il riquadro e taglierebbe le discendenti */}
+        <h1 id="not-found-title" className="text-grad-front m-0 -mb-4 self-stretch pb-4 text-display">
+          {copy.title}
+        </h1>
+        <p className="m-0 max-w-measure text-body-lg text-ink-soft">{copy.text}</p>
+        <ArrowLink as={Link} to="/">
           {copy.back}
-        </Button>
-      </Container>
-    </Section>
+        </ArrowLink>
+      </div>
+    </section>
   )
 }
 
@@ -41,7 +44,6 @@ export function ProjectDetail() {
           <ProjectHero project={project} />
           {(project.overview || project.challenge || project.solution) && <ProjectOverview project={project} />}
           {project.features?.length > 0 && <ProjectFeatures features={project.features} />}
-          {project.results?.length > 0 && <ProjectResults results={project.results} />}
           {project.gallery?.length > 0 && <ProjectGallery title={project.title} images={project.gallery} />}
           <ProjectNext />
         </>
