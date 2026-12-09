@@ -29,6 +29,7 @@ export function JourneyList() {
               <PhotoSlot
                 src={chapter.photo.src}
                 alt={chapter.photo.alt}
+                position={chapter.photo.position}
                 placeholder={JOURNEY_SECTION.photoPlaceholder}
                 className="mt-5 aspect-4/3 w-full"
               />

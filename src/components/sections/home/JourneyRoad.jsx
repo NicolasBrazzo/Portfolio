@@ -112,6 +112,7 @@ export function JourneyRoad({ road }) {
                       <PhotoSlot
                         src={chapter.photo.src}
                         alt={chapter.photo.alt}
+                        position={chapter.photo.position}
                         placeholder={JOURNEY_SECTION.photoPlaceholder}
                         className="absolute"
                         style={stop.photo}
