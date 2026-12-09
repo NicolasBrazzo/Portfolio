@@ -1,7 +1,9 @@
 # Portfolio — Nicolas Brazzo
 
-Portfolio personale: una pagina singola che raccoglie progetti, casi studio e
-percorso professionale, costruita con React e animata con GSAP.
+Il mio portfolio personale: progetti, stack, percorso e contatti in una sola
+pagina, più una pagina di dettaglio per ogni progetto. Una notte quasi nera,
+una luce lavanda e figure disegnate con caratteri ASCII, il punto d'incontro
+tra design e codice.
 
 **Live** → [brzportfolio.vercel.app](https://brzportfolio.vercel.app)
 
@@ -11,32 +13,58 @@ percorso professionale, costruita con React e animata con GSAP.
 
 | | |
 |---|---|
-| **Framework** | React 19 + Vite |
-| **Stile** | Tailwind CSS |
-| **Animazioni** | GSAP (ScrollTrigger) + Lenis per lo scroll fluido |
-| **Font** | Bricolage Grotesque, Geist, Geist Mono, Newsreader (self-hosted via Fontsource) |
-| **Form** | Formspree |
+| **Framework** | React 19 + Vite, JavaScript |
+| **Routing** | React Router |
+| **Stile** | Tailwind CSS v4, con il tema generato dai token del design system |
+| **Animazioni** | GSAP (ScrollTrigger) e Lenis per lo scroll fluido |
+| **Figure ASCII** | Motore su canvas scritto da me, in `src/lib/ascii` |
+| **Font** | Inter Tight e JetBrains Mono, self-hosted con Fontsource |
+| **Icone** | Lucide |
+| **Modulo contatti** | Formspree |
+| **Statistiche** | Vercel Web Analytics, senza cookie |
 | **Deploy** | Vercel |
+
+---
+
+## Pagine
+
+- `/`: hero con il ritratto ASCII, claim, progetti, stack, chi sono, contatti.
+- `/projects/:id`: il dettaglio di un progetto. I vecchi link `/case-studies/:id`
+  vengono reindirizzati qui.
+- `/privacy`: la privacy policy.
 
 ---
 
 ## Struttura
 
-Home a sezioni ancorate (hero, approccio, progetti, competenze, percorso,
-contatti) e una pagina di dettaglio per ogni progetto su `/projects/:id`.
-
 ```
+design-system/      # regole, token e prototipo: copia degli artifact, non si modifica qui
+scripts/            # tokens-to-theme.mjs: genera il tema dai token
 src/
+├── pages/          # Home, ProjectDetail, Privacy
 ├── components/
-│   ├── layout/     # cornice comune: navbar, footer, griglia, scroll fluido
-│   ├── sections/   # una sezione per componente (home/, project/)
-│   └── ui/         # primitivi riutilizzabili, senza contenuti
-├── hooks/          # animazioni condivise (reveal, puntatore, magnetico)
+│   ├── layout/     # navbar, footer, cornice delle pagine, scroll fluido
+│   ├── sections/   # le sezioni di ogni pagina (home/, project/)
+│   └── ui/         # componenti riutilizzabili, senza contenuti
 ├── data/           # testi e contenuti: il copy si cambia da qui
 ├── constants/      # configurazione del sito (nav, contatti, social)
-├── styles/         # token e font
-└── lib/            # gsap, scroll, utility
+├── hooks/          # modulo contatti, parallasse, scroll orizzontale, testo che si decodifica
+├── lib/            # motore ASCII, gsap, scroll, invio del modulo
+├── styles/         # theme.css (generato) e font
+└── assets/         # immagini dei progetti, sorgenti delle figure ASCII, CV
 ```
+
+---
+
+## Design system
+
+Le regole stanno in `design-system/README.md` e i valori in
+`design-system/tokens.json`. Il tema di Tailwind (`src/styles/theme.css`) è
+generato da quei token: non si modifica a mano. Per cambiare un colore o una
+spaziatura si aggiorna `tokens.json` e si lancia `npm run tokens`.
+
+Nel codice colori, font, spaziature e ombre arrivano solo dai token, tramite
+le classi di Tailwind (`bg-ground`, `text-ink-soft`, `shadow-frame`).
 
 ---
 
@@ -57,13 +85,15 @@ Il sito parte su `http://localhost:5173`.
 | `npm run build` | Build di produzione in `dist/` |
 | `npm run preview` | Anteprima locale della build |
 | `npm run lint` | Controllo ESLint |
+| `npm run tokens` | Rigenera `src/styles/theme.css` da `design-system/tokens.json` |
 
 ---
 
 ## Stato
 
-Nuova direzione visiva: tema scuro, foglio tecnico e tipografia editoriale.
-In arrivo: revisione dei testi e nuovi progetti.
+Il nuovo design è completo in tutte le pagine. Mancano ancora le foto della
+sezione "chi sono" e l'anteprima del progetto Design XRAY: al loro posto ci
+sono dei segnaposto.
 
 ---
 
