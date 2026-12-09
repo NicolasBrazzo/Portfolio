@@ -4,8 +4,8 @@ import { AsciiFigure } from '@/components/ui/AsciiFigure'
 import { Button } from '@/components/ui/Button'
 import { Spark } from '@/components/ui/Spark'
 import { CLAIM } from '@/data/home'
-import robotHand from '@/assets/ascii/mano-robot.png'
-import humanHand from '@/assets/ascii/mano-umana.png'
+import robotHand from '@/assets/ascii/mano-robot.webp'
+import humanHand from '@/assets/ascii/mano-umana.webp'
 
 /* tip: la punta del dito, in frazioni dell'immagine. Le due punte si
    fermano ai lati del punto di luce. */

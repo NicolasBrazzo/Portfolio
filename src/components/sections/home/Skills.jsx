@@ -4,7 +4,7 @@ import { BackdropTitle } from '@/components/ui/BackdropTitle'
 import { ToolList } from '@/components/ui/ToolList'
 import { SKILLS_SECTION } from '@/data/home'
 import { AI_TOOLS, STACK_TIERS } from '@/data/skills'
-import horse from '@/assets/ascii/cavallo.png'
+import horse from '@/assets/ascii/cavallo.webp'
 
 /* Si tiene la parte alta dell'immagine: le zampe posteriori sfumano */
 const HORSE_FIT = { keep: 0.74 }

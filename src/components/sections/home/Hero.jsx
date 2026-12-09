@@ -5,7 +5,7 @@ import { AsciiFigure } from '@/components/ui/AsciiFigure'
 import { HeroLight } from '@/components/ui/HeroLight'
 import { OWNER } from '@/constants/site'
 import { HERO } from '@/data/home'
-import portrait from '@/assets/ascii/ritratto.png'
+import portrait from '@/assets/ascii/ritratto.webp'
 
 /* Da md in su gli elementi stanno su un palco 1440 × 1040 (18/13), con le
    posizioni del prototipo scritte come frazioni del palco. Sotto md è una

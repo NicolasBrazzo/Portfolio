@@ -21,7 +21,7 @@ export const CLAIM = {
 
 export const PROJECTS_SECTION = {
   title: 'Progetti selezionati',
-  lead: 'Tre progetti personali progettati e sviluppati da zero, dal frontend al back-end.',
+  lead: 'Un sito per un cliente vero, uno strumento che analizza il design dei siti e una dashboard sui dati della NASA: dal frontend al backend.',
   cta: 'Apri il caso studio',
   placeholder: 'Anteprima in arrivo',
   specLabels: { year: 'Anno', stack: 'Stack' },
