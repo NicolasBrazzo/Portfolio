@@ -75,5 +75,7 @@ export const CONTACT_SECTION = {
     },
     /* Chiude ogni errore d'invio, seguito dall'indirizzo email */
     writeMe: ', oppure scrivimi a ',
+    /* Sotto il pulsante: l'informativa va data quando si raccolgono i dati */
+    privacy: { text: 'Uso i tuoi dati solo per risponderti. ', link: 'Leggi la privacy policy' },
   },
 }

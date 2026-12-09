@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Home } from './pages/Home'
 import { ProjectDetail } from './pages/ProjectDetail'
+import { Privacy } from './pages/Privacy'
 import { LEGACY_PROJECT_IDS } from './data/projects'
 
 /* I vecchi link /case-studies/:id puntano ora a /projects/:id */
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/case-studies/:id" element={<LegacyCaseStudyRedirect />} />
       </Routes>
     </BrowserRouter>

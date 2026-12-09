@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { Check, Send } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import { useContactForm } from '@/hooks/useContactForm'
@@ -102,6 +103,14 @@ export function ContactForm() {
         >
           {sending ? COPY.sending : COPY.submit}
         </Button>
+
+        <p className="m-0 text-meta text-ink-faint">
+          {COPY.privacy.text}
+          <Link to="/privacy" className="text-lavender-text underline underline-offset-2">
+            {COPY.privacy.link}
+          </Link>
+          .
+        </p>
       </form>
 
       {sent && <Sent />}
